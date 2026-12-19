@@ -3,4 +3,4 @@ Allow: /
 
 Disallow: /search/
 
-Sitemap: https://tizitest.top/sitemap-index.xml
+Sitemap: https://tizitest.top/sitemap.xml
