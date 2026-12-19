@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DashboardSidebar from '../../components/DashboardSidebar.astro';
+import EdgeNovaFlagship from '../../components/EdgeNovaFlagship.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const guidesAll = await getCollection('guides');
+const relatedGuides = guidesAll
+  .filter((g) => g.id !== entry.id)
+  .sort((a, _b) => (a.data.category === entry.data.category ? -1 : 1))
+  .slice(0, 4);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.description,
+  image: 'https://tizitest.top/brand/logo-icon-light.svg',
+  datePublished: entry.data.publishedAt,
+  dateModified: entry.data.updatedAt,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `https://tizitest.top/guides/${entry.id}/`,
+  },
+  author: {
+    '@type': 'Organization',
+    name: '梯子测站 TiziTest',
+    url: 'https://tizitest.top/',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: '梯子测站 TiziTest',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://tizitest.top/brand/logo-icon-light.svg',
+    },
+  },
+};
+---
+
+<BaseLayout
+  title={`${entry.data.title}｜梯子测站 TiziTest`}
+  description={entry.data.description}
+  canonicalPath={`/guides/${entry.id}/`}
+  ogType="article"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '专题文章', url: '/guides/' },
+    { name: entry.data.title, url: `/guides/${entry.id}/` },
+  ]}
+  jsonLd={articleSchema}
+>
+  <section class="article-wrap">
+    <div class="container dashboard-grid">
+      <div class="article-left-col">
+        <div class="prose-shell">
+          <nav class="breadcrumb-nav" aria-label="面包屑导航">
+            <a href="/">首页</a>
+            <span>/</span>
+            <a href="/guides/">专题文章</a>
+            <span>/</span>
+            <span>{entry.data.category}</span>
+          </nav>
+          <div class="art-meta-row">
+            <span class="badge badge-blue">{entry.data.category}</span>
+            <span class="badge badge-gray">更新：{entry.data.updatedAt}</span>
+            <span class="badge badge-gray">{entry.data.readTime}</span>
+          </div>
+          <h1>{entry.data.title}</h1>
+          <p class="art-desc">{entry.data.description}</p>
+
+          <div class="prose-content">
+            <Content />
+          </div>
+
+          <div class="related-box">
+            <h3>相关延伸阅读</h3>
+            <div class="related-grid">
+              {relatedGuides.map((rg) => (
+                <a href={`/guides/${rg.id}/`} class="related-item">
+                  <span class="badge badge-gray">{rg.data.category}</span>
+                  <strong>{rg.data.title}</strong>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div class="art-footer-nav">
+            <a href="/ranking/" class="btn btn-primary">查看 2026—2027 梯子排行榜</a>
+            <a href="/guides/" class="btn btn-soft">返回专题文章列表</a>
+          </div>
+        </div>
+
+        <EdgeNovaFlagship />
+      </div>
+
+      <DashboardSidebar />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .article-wrap { padding: 28px 0 28px; }
+  .article-left-col { display: grid; gap: 22px; min-width: 0; }
+  .art-meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  h1 { margin: 0 0 10px; font-size: clamp(1.5rem, 2.3vw, 2rem); color: var(--deep-blue); line-height: 1.35; }
+  .art-desc {
+    margin: 0 0 22px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--bg-page);
+    color: var(--text-muted);
+    font-size: 0.94rem;
+  }
+  .breadcrumb-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: var(--text-subtle);
+    margin-bottom: 12px;
+  }
+  .related-box {
+    margin-top: 28px;
+    padding: 20px;
+    border-radius: 18px;
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+  }
+  .related-box h3 { margin: 0 0 12px; font-size: 1.05rem; color: var(--deep-blue); }
+  .related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .related-item {
+    padding: 12px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--deep-blue);
+  }
+  .related-item strong { font-size: 0.9rem; line-height: 1.4; }
+  @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+  .art-footer-nav {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

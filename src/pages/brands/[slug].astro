@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DashboardSidebar from '../../components/DashboardSidebar.astro';
+import { BRANDS, type BrandRecord } from '../../data/brands';
+import { PLANS } from '../../data/plans';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const reviews = await getCollection('brandReviews');
+  return BRANDS.map((brand) => {
+    const review = reviews.find((r) => r.data.brandSlug === brand.slug);
+    return {
+      params: { slug: brand.slug },
+      props: { brand, review },
+    };
+  });
+}
+
+const { brand, review } = Astro.props as { brand: BrandRecord; review?: any };
+const rendered = review ? await render(review) : null;
+const ReviewContent = rendered?.Content;
+const brandPlans = PLANS.filter((p) => p.brandSlug === brand.slug);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: `${brand.name}（${brand.englishName}）品牌档案与套餐核验报告`,
+  description: brand.summary,
+  image: `https://tizitest.top${brand.logoPath}`,
+  datePublished: brand.verifiedAt,
+  dateModified: brand.verifiedAt,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `https://tizitest.top/brands/${brand.slug}/`,
+  },
+  author: {
+    '@type': 'Organization',
+    name: '梯子测站 TiziTest',
+    url: 'https://tizitest.top/',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: '梯子测站 TiziTest',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://tizitest.top/brand/logo-icon-light.svg',
+    },
+  },
+};
+---
+
+<BaseLayout
+  title={`${brand.name}（${brand.englishName}）评测、套餐核验与官方入口｜梯子测站`}
+  description={brand.summary}
+  canonicalPath={`/brands/${brand.slug}/`}
+  ogType="article"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '品牌档案库', url: '/brands/' },
+    { name: brand.name, url: `/brands/${brand.slug}/` },
+  ]}
+  jsonLd={articleSchema}
+>
+  <section class="bd-wrap">
+    <div class="container dashboard-grid">
+      <div class="prose-shell">
+      <div class="bd-hero">
+        <img src={brand.logoPath} alt={`${brand.name} 官方 Logo`} class="bd-logo-img" width="64" height="64" />
+        <div class="bd-head-text">
+          <div class="bd-badges">
+            <span class:list={['badge', brand.isFeaturedPromo ? 'badge-blue' : 'badge-gray']}>{brand.tierLabel}</span>
+            <span class="badge badge-green">核验时间：{brand.verifiedAt}</span>
+            {brand.isFeaturedPromo && <span class="badge badge-purple">本站唯一重点推荐</span>}
+          </div>
+          <h1>{brand.name}（{brand.englishName}）深度档案与核验报告</h1>
+          <p class="bd-tagline">{brand.tagline}</p>
+        </div>
+        <div class="bd-cta">
+          <a
+            href={brand.affiliateUrl}
+            target="_blank"
+            rel="noopener noreferrer sponsored nofollow"
+            class="btn btn-primary"
+          >
+            前往官方入口 ↗
+          </a>
+        </div>
+      </div>
+
+      <p class="bd-summary">{brand.summary}</p>
+
+      {brandPlans.length > 0 && (
+        <div class="bd-plans-block">
+          <h2>已核验套餐结构</h2>
+          <div class="bd-plans-grid">
+            {brandPlans.map((p) => (
+              <div class="bd-plan-card">
+                <div class="bd-plan-top">
+                  <span class="badge badge-blue">{p.billingCycle}</span>
+                  <span class="badge badge-gray">{p.verificationStatus}</span>
+                </div>
+                <h3>{p.planName}</h3>
+                <div class="bd-plan-price">{p.displayPrice}</div>
+                <p><strong>流量：</strong>{p.traffic}</p>
+                <p><strong>优惠码：</strong>{p.couponStatus}</p>
+                {p.annualizedNote && <p class="bd-plan-warn">{p.annualizedNote}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <h2>17 项品牌资料核验清单</h2>
+      <div class="spec-grid">
+        <div class="spec-row"><span>品牌名称</span><strong>{brand.name} ({brand.englishName})</strong></div>
+        <div class="spec-row"><span>节点数量</span><strong>{brand.nodeCountDisplay}</strong></div>
+        <div class="spec-row"><span>月付/折算价格</span><strong>{brand.monthlyPriceDisplay}</strong></div>
+        <div class="spec-row"><span>流量配额</span><strong>{brand.trafficDisplay}</strong></div>
+        <div class="spec-row"><span>计费周期</span><strong>{brand.billingCycles.join(' / ')}</strong></div>
+        <div class="spec-row"><span>线路类型</span><strong>{brand.lineType}</strong></div>
+        <div class="spec-row"><span>节点地区</span><strong>{brand.regions}</strong></div>
+        <div class="spec-row"><span>倍率规则</span><strong>{brand.multiplierRule}</strong></div>
+        <div class="spec-row"><span>设备限制</span><strong>{brand.deviceLimit}</strong></div>
+        <div class="spec-row"><span>客户端支持</span><strong>{brand.supportedClients.join(' / ')}</strong></div>
+        <div class="spec-row"><span>退款政策</span><strong>{brand.refundPolicy}</strong></div>
+        <div class="spec-row"><span>优惠码</span><strong>{brand.couponCode}</strong></div>
+        <div class="spec-row"><span>资料更新时间</span><strong>{brand.verifiedAt}</strong></div>
+        <div class="spec-row"><span>历史资料记录</span><strong>{brand.historicalNotes}</strong></div>
+        <div class="spec-row"><span>缺失/待核验字段</span><strong>{brand.missingFields.join('、')}</strong></div>
+      </div>
+
+      {ReviewContent && (
+        <div class="prose-content" style="margin-top: 28px;">
+          <ReviewContent />
+        </div>
+      )}
+
+      <div class="bd-bottom">
+        <a href="/ranking/" class="btn btn-soft">← 返回梯子排行榜</a>
+        <a href="/brands/" class="btn btn-soft">查看全部 12 家品牌</a>
+      </div>
+      </div>
+
+      <DashboardSidebar />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .bd-wrap { padding: 28px 0 28px; }
+  .bd-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .bd-logo-img {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    object-fit: cover;
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    flex-shrink: 0;
+  }
+  .bd-head-text { flex: 1; min-width: 220px; }
+  .bd-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  h1 { margin: 0 0 4px; font-size: clamp(1.38rem, 2.1vw, 1.85rem); color: var(--deep-blue); }
+  .bd-tagline { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
+  .bd-summary {
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+    margin: 0 0 22px;
+    line-height: 1.75;
+  }
+  .bd-plans-block { margin-bottom: 24px; }
+  .bd-plans-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .bd-plan-card {
+    padding: 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(220, 235, 255, 0.45) 0%, #FFFFFF 100%);
+    border: 1px solid rgba(49, 93, 220, 0.2);
+  }
+  .bd-plan-top { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .bd-plan-card h3 { margin: 0 0 4px; font-size: 1.05rem; color: var(--deep-blue); }
+  .bd-plan-price { font-size: 1.18rem; font-weight: 800; color: var(--brand-blue); margin-bottom: 8px; }
+  .bd-plan-card p { margin: 0 0 4px; font-size: 0.85rem; color: var(--text-muted); }
+  .bd-plan-warn {
+    margin-top: 8px !important;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--warning-soft);
+    color: #92400E !important;
+    font-weight: 600;
+  }
+  h2 {
+    margin: 18px 0 12px;
+    font-size: 1.28rem;
+    color: var(--deep-blue);
+    padding-left: 12px;
+    border-left: 4px solid var(--brand-blue);
+  }
+  .spec-grid {
+    display: grid;
+    gap: 8px;
+  }
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--bg-page);
+    font-size: 0.88rem;
+  }
+  .spec-row span { color: var(--text-subtle); flex-shrink: 0; }
+  .spec-row strong { color: var(--deep-blue); text-align: right; }
+  .bd-bottom {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  @media (max-width: 720px) {
+    .bd-plans-grid { grid-template-columns: 1fr; }
+    .spec-row { flex-direction: column; gap: 3px; }
+    .spec-row strong { text-align: left; }
+  }
+</style>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 52" fill="none">
+  <defs>
+    <linearGradient id="tt-hl" x1="4" y1="4" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#315DDC"/>
+      <stop offset="100%" stop-color="#8A72D8"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="44" height="44" rx="13" fill="url(#tt-hl)"/>
+  <path d="M13 17.5C13 16.1193 14.1193 15 15.5 15H36.5C37.8807 15 39 16.1193 39 17.5C39 18.8807 37.8807 20 36.5 20H28.5V37.5C28.5 38.8807 27.3807 40 26 40C24.6193 40 23.5 38.8807 23.5 37.5V20H15.5C14.1193 20 13 18.8807 13 17.5Z" fill="#FFFFFF"/>
+  <circle cx="15.5" cy="17.5" r="1.8" fill="#DCEBFF"/>
+  <circle cx="36.5" cy="17.5" r="1.8" fill="#8A72D8"/>
+  <circle cx="38" cy="37" r="6.5" fill="#18A77A" stroke="#FFFFFF" stroke-width="1.8"/>
+  <path d="M35.3 37L37.2 38.9L41 35.1" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="60" y="25" font-family="'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="19" font-weight="800" fill="#172B50" letter-spacing="0.5">梯子测站</text>
+  <text x="60" y="41" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#315DDC" letter-spacing="0.8">TIZITEST.TOP · 资料核验</text>
+</svg>

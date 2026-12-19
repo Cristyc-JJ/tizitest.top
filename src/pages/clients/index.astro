@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CLIENTS } from '../../data/clients';
+---
+
+<BaseLayout
+  title="代理客户端与内核官方中心（含真实官方 Logo 与导入教程）｜梯子测站"
+  description="收录 Clash Verge Rev、Mihomo、Shadowrocket、Stash、V2RayN、V2RayNG、Hiddify、NekoBox、FlClash、Sing-box 10 款客户端与内核官方入口及真实图标。"
+  canonicalPath="/clients/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '客户端中心', url: '/clients/' },
+  ]}
+>
+  <section class="c-head">
+    <div class="container tt-card tt-card-glow c-card">
+      <span class="badge badge-blue">CLIENT & KERNEL CENTER · 10 OFFICIAL ASSETS</span>
+      <h1>梯子客户端与代理内核中心</h1>
+      <p>所有客户端图标均来自官方 GitHub 仓库或 App Store 官方接口，绝不使用 AI 假图标。下方同时明确区分“图形客户端（GUI）”与“底层代理内核（Core）”。</p>
+    </div>
+  </section>
+
+  <section class="c-body">
+    <div class="container clients-grid">
+      {CLIENTS.map((client) => (
+        <article class="tt-card client-card">
+          <div class="cc-top">
+            <img src={client.logoPath} alt={`${client.name} 官方图标`} width="52" height="52" />
+            <div>
+              <div class="cc-badges">
+                <span class:list={['badge', client.category === '代理内核' ? 'badge-purple' : 'badge-blue']}>
+                  {client.category}
+                </span>
+                <span class="badge badge-gray">{client.license}</span>
+              </div>
+              <h2><a href={`/clients/${client.slug}/`}>{client.name}</a></h2>
+            </div>
+          </div>
+
+          <p class="cc-summary">{client.summary}</p>
+
+          <div class="cc-meta">
+            <div><strong>支持系统：</strong>{client.platforms.join(' / ')}</div>
+            <div><strong>底层核心：</strong>{client.coreEngine}</div>
+          </div>
+
+          <div class="cc-actions">
+            <a href={`/clients/${client.slug}/`} class="btn btn-deep btn-sm">详情与导入教程 &gt;</a>
+            <a href={client.officialUrl} target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">
+              官方发布页 ↗
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .c-head { padding: 26px 0 18px; }
+  .c-card { padding: 28px 30px; }
+  h1 { margin: 10px 0 8px; font-size: clamp(1.45rem, 2.2vw, 1.95rem); color: var(--deep-blue); }
+  .c-card p { margin: 0; color: var(--text-muted); max-width: 880px; }
+  .clients-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .client-card {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .cc-top { display: flex; align-items: center; gap: 14px; }
+  .cc-top img {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    object-fit: contain;
+    background: var(--bg-page);
+    padding: 5px;
+    border: 1px solid var(--border-light);
+    flex-shrink: 0;
+  }
+  .cc-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
+  .cc-top h2 { margin: 0; font-size: 1.15rem; }
+  .cc-top h2 a { color: var(--deep-blue); }
+  .cc-summary { margin: 0; font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; flex: 1; }
+  .cc-meta {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--bg-page);
+    font-size: 0.84rem;
+    color: var(--text-main);
+    display: grid;
+    gap: 4px;
+  }
+  .cc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-sm { padding: 8px 12px; font-size: 0.82rem; }
+  @media (max-width: 820px) {
+    .clients-grid { grid-template-columns: 1fr; }
+    .c-card { padding: 20px 16px; }
+  }
+</style>

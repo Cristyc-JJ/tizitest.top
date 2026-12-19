@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EdgeNovaFlagship from '../../components/EdgeNovaFlagship.astro';
+import { BRANDS } from '../../data/brands';
+import { PLANS } from '../../data/plans';
+---
+
+<BaseLayout
+  title="梯子套餐价格对比与边缘节点方案核验｜梯子测站 TiziTest"
+  description="对比梯子月付体验与年付折算价格差异，重点核验边缘节点 EdgeNova 限时体验月付 15 元/月与 45GB/月年付折算约 5.9 元/月方案，避免误将折算价当月付。"
+  canonicalPath="/plans/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '套餐对比', url: '/plans/' },
+  ]}
+>
+  <section class="plans-head">
+    <div class="container tt-card tt-card-glow p-card">
+      <span class="badge badge-blue">PRICING & PLAN COMPARISON</span>
+      <h1>梯子套餐价格对比与计费周期核验</h1>
+      <p>购买梯子套餐时，最容易踩坑的是把“年付折算单价”误认为“单月月付价格”，或忽略流量倍率与重置周期。本站仅列出已核验的公开价格口径，未公开部分标为暂无公开资料。</p>
+    </div>
+  </section>
+
+  <section class="plans-body">
+    <div class="container stack-gap">
+      <EdgeNovaFlagship />
+
+      <div class="tt-card p-card">
+        <h2>已核验套餐明细表</h2>
+        <div class="table-scroll">
+          <table class="plan-table">
+            <thead>
+              <tr>
+                <th>品牌</th>
+                <th>官方套餐名称</th>
+                <th>计费方式</th>
+                <th>展示价格与折算口径</th>
+                <th>流量配额</th>
+                <th>优惠码与有效期核验状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PLANS.map((p) => (
+                <tr>
+                  <td><strong>{p.brandName}</strong></td>
+                  <td>{p.planName}</td>
+                  <td><span class="badge badge-blue">{p.billingCycle}</span></td>
+                  <td><strong>{p.displayPrice}</strong></td>
+                  <td>{p.traffic}</td>
+                  <td>{p.couponStatus}</td>
+                </tr>
+              ))}
+              {BRANDS.filter((b) => !b.isFeaturedPromo).map((b) => (
+                <tr>
+                  <td><a href={`/brands/${b.slug}/`}>{b.name}</a></td>
+                  <td>{b.lineType}</td>
+                  <td>{b.billingCycles.join(' / ')}</td>
+                  <td><strong>{b.monthlyPriceDisplay}</strong></td>
+                  <td>{b.trafficDisplay}</td>
+                  <td>优惠码：<code>{b.couponCode}</code></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tt-card p-card">
+        <h2>选购决策建议：月付体验 vs 年付折算</h2>
+        <div class="compare-cols">
+          <div class="cmp-box">
+            <span class="badge badge-green">适合首次尝试 / 短期需求</span>
+            <h3>先选真实月付（如 15 元限时体验月付）</h3>
+            <p>优点是试错成本封顶，可在 30 天内实测本地宽带晚高峰表现、客户端订阅同步与常用网站兼容性；缺点是单月绝对价格高于年付折算价。</p>
+          </div>
+          <div class="cmp-box">
+            <span class="badge badge-purple">适合已验证稳定的长期用户</span>
+            <h3>年付优惠折算方案（如 45GB/月折算约 5.9 元/月）</h3>
+            <p>优点是摊薄后月均单价低；缺点是一次性支出较高，且必须先核实年付总价、优惠券代码、是否限首年续费以及退款政策。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .plans-head { padding: 26px 0 18px; }
+  .p-card { padding: 26px 28px; }
+  h1 { margin: 10px 0 8px; font-size: clamp(1.45rem, 2.2vw, 1.95rem); color: var(--deep-blue); }
+  .p-card > p { margin: 0; color: var(--text-muted); max-width: 880px; }
+  .stack-gap { display: grid; gap: 22px; }
+  h2 { margin: 0 0 16px; font-size: 1.25rem; color: var(--deep-blue); }
+  .table-scroll { overflow-x: auto; }
+  .plan-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .plan-table th { text-align: left; padding: 12px; background: var(--glacier-blue); color: var(--deep-blue); }
+  .plan-table td { padding: 12px; border-bottom: 1px solid var(--border-light); }
+  .compare-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cmp-box { padding: 18px; border-radius: 18px; background: var(--bg-page); border: 1px solid var(--border-light); }
+  .cmp-box h3 { margin: 10px 0 6px; font-size: 1.04rem; color: var(--deep-blue); }
+  .cmp-box p { margin: 0; font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; }
+  @media (max-width: 780px) {
+    .compare-cols { grid-template-columns: 1fr; }
+    .p-card { padding: 20px 16px; }
+  }
+</style>

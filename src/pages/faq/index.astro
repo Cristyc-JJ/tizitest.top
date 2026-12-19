@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DashboardSidebar from '../../components/DashboardSidebar.astro';
+import { FAQS, FAQ_CATEGORIES } from '../../data/faqs';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.slice(0, 30).map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={`梯子常见问题库（${FAQS.length} 问全解）与故障排查｜梯子测站 TiziTest`}
+  description={`梯子测站问题库汇总 ${FAQS.length} 个高频实战问答，覆盖选购避坑、¥5.9/¥15 套餐算账、12 家品牌优惠码、IPLC/BGP 线路、Clash Verge Rev、Shadowrocket、AI 工具访问与连接排障。`}
+  canonicalPath="/faq/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '梯子问题库', url: '/faq/' },
+  ]}
+  jsonLd={faqSchema}
+>
+  <section class="faq-wrap">
+    <div class="container dashboard-grid">
+      <div class="prose-shell">
+      <span class="badge badge-green">FAQ KNOWLEDGE BASE · {FAQS.length} QUESTIONS</span>
+      <h1>梯子常见问题库与全场景排障指南（{FAQS.length} 问）</h1>
+      <p class="faq-lead">
+        覆盖选购避坑、价格套餐、12 家品牌优惠码、线路与倍率、Clash Verge Rev / Shadowrocket 配置、ChatGPT/Claude/Gemini 网络访问与连接排障。支持按分类筛选与关键词秒搜。
+      </p>
+
+      <div class="faq-controls">
+        <input
+          type="search"
+          id="tt-faq-search"
+          placeholder="输入关键词快速检索（如：5.9、TUN、Claude、倍率、超时、xk808）"
+          aria-label="搜索问题库"
+        />
+        <div class="faq-cats" id="tt-faq-cats">
+          {FAQ_CATEGORIES.map((cat, idx) => (
+            <button type="button" class:list={['cat-pill', { active: idx === 0 }]} data-cat={cat}>
+              {cat}
+            </button>
+          ))}
+        </div>
+        <div class="faq-count" id="tt-faq-count">当前显示 {FAQS.length} / {FAQS.length} 个问题</div>
+      </div>
+
+      <div class="faq-list" id="tt-faq-list">
+        {FAQS.map((item, i) => (
+          <details
+            class="faq-item"
+            data-cat={item.category}
+            data-text={`${item.q} ${item.a} ${item.category}`.toLowerCase()}
+            open={i < 3}
+          >
+            <summary>
+              <span class="faq-num">#{item.id}</span>
+              <span class="faq-q">{item.q}</span>
+              <span class="badge badge-gray faq-cat-tag">{item.category}</span>
+            </summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+
+      <p id="tt-faq-empty" class="faq-empty" hidden>未找到匹配的问题，请尝试更换关键词或切换全部分类。</p>
+      </div>
+
+      <DashboardSidebar />
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const searchInput = document.getElementById('tt-faq-search') as HTMLInputElement | null;
+  const catBtns = document.querySelectorAll('#tt-faq-cats .cat-pill');
+  const items = Array.from(document.querySelectorAll('#tt-faq-list .faq-item')) as HTMLElement[];
+  const countEl = document.getElementById('tt-faq-count');
+  const emptyEl = document.getElementById('tt-faq-empty');
+
+  let activeCat = '全部';
+
+  function filterFaqs() {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    let visible = 0;
+    for (const el of items) {
+      const matchCat = activeCat === '全部' || el.dataset.cat === activeCat;
+      const matchQ = !q || (el.dataset.text || '').includes(q);
+      const show = matchCat && matchQ;
+      el.style.display = show ? '' : 'none';
+      if (show) visible += 1;
+    }
+    if (countEl) countEl.textContent = `当前显示 ${visible} / ${items.length} 个问题`;
+    if (emptyEl) emptyEl.hidden = visible > 0;
+  }
+
+  searchInput?.addEventListener('input', filterFaqs);
+  catBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      catBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.getAttribute('data-cat') || '全部';
+      filterFaqs();
+    });
+  });
+</script>
+
+<style>
+  .faq-wrap { padding: 28px 0 32px; }
+  h1 { margin: 10px 0 8px; font-size: clamp(1.45rem, 2.2vw, 1.95rem); color: var(--deep-blue); }
+  .faq-lead { margin: 0 0 18px; color: var(--text-muted); }
+  .faq-controls {
+    padding: 16px;
+    border-radius: 18px;
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+    margin-bottom: 18px;
+    display: grid;
+    gap: 12px;
+  }
+  .faq-controls input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    background: #FFFFFF;
+    font-size: 0.9rem;
+    font-family: inherit;
+    outline: none;
+  }
+  .faq-controls input:focus { border-color: var(--brand-blue); }
+  .faq-cats { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cat-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-light);
+    background: #FFFFFF;
+    color: var(--text-main);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .cat-pill.active {
+    background: #111827;
+    color: #FFFFFF;
+    border-color: #111827;
+  }
+  .faq-count { font-size: 0.8rem; color: var(--text-subtle); }
+  .faq-list { display: grid; gap: 10px; }
+  .faq-item {
+    border-radius: 16px;
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+    padding: 14px 18px;
+  }
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: var(--deep-blue);
+    cursor: pointer;
+    font-size: 0.96rem;
+    list-style: none;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-num {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--brand-blue);
+    flex-shrink: 0;
+  }
+  .faq-q { flex: 1; }
+  .faq-cat-tag { flex-shrink: 0; }
+  .faq-item p {
+    margin: 10px 0 0;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-light);
+    font-size: 0.9rem;
+    color: var(--text-main);
+    line-height: 1.7;
+  }
+  .faq-empty { text-align: center; padding: 28px; color: var(--text-muted); }
+</style>

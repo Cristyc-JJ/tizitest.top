@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DashboardSidebar from '../../components/DashboardSidebar.astro';
+import { BRANDS } from '../../data/brands';
+---
+
+<BaseLayout
+  title="梯子节点与线路技术百科（3500字全解：IPLC/IEPL专线、BGP中转、协议栈与倍率）｜梯子测站"
+  description="系统科普梯子底层网络架构：电信 CN2/联通 9929/移动 CMI 国际出口差异、公网直连 vs BGP 中转 vs IPLC/IEPL 专线原理、VLESS Reality/Hysteria2 协议、流量倍率与 DNS 分流机制。"
+  canonicalPath="/wiki/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '节点与线路百科', url: '/wiki/' },
+  ]}
+>
+  <section class="wiki-wrap">
+    <div class="container dashboard-grid">
+      <div class="prose-shell">
+      <span class="badge badge-blue">TECHNICAL ENCYCLOPEDIA · 3500+ WORDS</span>
+      <h1>梯子节点与线路技术百科：从物理链路到客户端分流全解</h1>
+      <p class="wiki-lead">
+        购买梯子或机场服务时，“全线 IPLC”“IEPL 双入口”“BGP 三网优化”“1x 倍率”“VLESS Reality”“Fake-IP”是最常出现的专业术语。理解它们背后的网络工程含义，能帮你穿透营销话术，准确判断价格与稳定性是否匹配。
+      </p>
+
+      <div class="wiki-grid">
+        <a href="/guides/traffic-multiplier-explained/" class="wiki-card">
+          <h3>流量倍率规则</h3>
+          <p>1x、0.5x、2x、5x 倍率如何扣减套餐流量？高倍率专线何时值得使用？</p>
+        </a>
+        <a href="/guides/node-count-guide/" class="wiki-card">
+          <h3>节点数量怎么看</h3>
+          <p>30 个与 200 个节点的真实差异：警惕同名多端口充数与僵尸节点。</p>
+        </a>
+        <a href="/guides/line-types-explained/" class="wiki-card">
+          <h3>线路类型区别</h3>
+          <p>直连线路、BGP 中转隧道与 IEPL/IPLC 专线在晚高峰丢包与成本上的差异。</p>
+        </a>
+        <a href="/guides/mihomo-kernel-basics/" class="wiki-card">
+          <h3>Mihomo 内核与协议</h3>
+          <p>Fake-IP、TUN 模式与规则分流在现代客户端中的工作原理。</p>
+        </a>
+      </div>
+
+      <div class="prose-content">
+        <h2>一、为什么不同宽带用同一家梯子体验差异巨大？</h2>
+        <p>
+          很多用户会疑惑：“为什么朋友用某个机场看 4K 秒开，我用同一家却在晚上九点疯狂转圈？”这背后的核心原因是<strong>中国大陆三大基础运营商的国际出口路由架构完全不同</strong>。你的数据包离开电脑后，并不会直接飞向香港或美国，而是先经过本地城域网，再汇总到北上广国际出口网关，最后跨越海底光缆。
+        </p>
+        <ul>
+          <li><strong>中国电信（163 骨干网 vs CN2 GT / CN2 GIA）</strong>：绝大多数家用电信宽带默认走普通 163 骨干网（AS4134），用户基数极大，一到工作日 20:00—23:00 晚高峰国际出口极易出现高丢包与高延迟；而政企级别的 CN2 GIA（AS4809）虽然晚高峰极稳，但公网带宽单价高昂。</li>
+          <li><strong>中国联通（AS4837 vs AS9929）</strong>：普通联通宽带走 AS4837，国际出口负载相对电信 163 略轻，在北方地区表现通常不错；联通高端精品网 AS9929 对标电信 CN2 GIA，海外回程质量极佳。</li>
+          <li><strong>中国移动（CMNET / CMI）</strong>：移动宽带出海高度依赖 CMI（China Mobile International）香港/新加坡节点，对亚太方向（尤其是香港、新加坡）常有意外惊喜，但在欧美直连方向晚高峰容易出现跨网抖动。</li>
+        </ul>
+        <p>
+          正因为普通民用公网出口在晚高峰存在天然瓶颈，主流中高端梯子才普遍放弃“公网直连”，转而采用<strong>国内 BGP 机房中转</strong>或<strong>IPLC / IEPL 跨境内网专线</strong>来绕开民用出口拥堵。
+        </p>
+
+        <h2>二、三大跨境传输架构深度对比：直连、BGP 中转与 IPLC/IEPL 专线</h2>
+        <p>
+          按传输路径与运营成本，市面上的梯子线路可以清晰划分为以下三个技术层级：
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>线路架构</th>
+              <th>完整传输路径</th>
+              <th>晚高峰表现</th>
+              <th>运营成本与合理月价</th>
+              <th>代表品牌示例</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>普通公网直连</strong></td>
+              <td>本地宽带 → 民用国际出口 → 海外落地机</td>
+              <td>白天快，晚高峰易高丢包、易断流</td>
+              <td>低（常见 ¥5–¥10 或 0.5x 倍率）</td>
+              <td>多见于低价备用或直连分流节点</td>
+            </tr>
+            <tr>
+              <td><strong>国内 BGP 中转隧道</strong></td>
+              <td>本地宽带 → 国内 BGP 机房入口 → 加密隧道跨境 → 海外落地机</td>
+              <td>良至优（取决于入口机房三网带宽冗余）</td>
+              <td>中（常见 ¥15–¥20/月起）</td>
+              <td>快狸（BGP 三网优化+专线备份）、大佬云（多地 BGP+IEPL）</td>
+            </tr>
+            <tr>
+              <td><strong>IPLC / IEPL 跨境专线</strong></td>
+              <td>本地宽带 → 国内专线入口 → 点对点内网专线跨境 → 海外落地机</td>
+              <td>极优（不过公网国际出口，延迟稳、丢包极低）</td>
+              <td>高（正常月付 ¥15–¥25，或轻量年付折算约 ¥5.9/月）</td>
+              <td>边缘节点（全线 IPLC 1x）、极连云、光年梯、速界、可信云等</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>IPLC 与 IEPL 在工程上有什么区别？</h3>
+        <p>
+          <strong>IPLC（International Private Leased Circuit，国际私用出租线路）</strong>属于传统基于 SDH/OTN 物理层的点对点专线，相当于在两个机房之间拉了一条物理隔离的专属地下通道，安全性与稳定性极高；<strong>IEPL（International Ethernet Private Line，国际以太网专线）</strong>则基于以太网技术进行虚拟切片，带宽弹性更高、扩容交付更快。对于终端使用者而言，两者的实际体验均处于跨境链路的第一梯队——只要不过度超售，晚高峰都可以保持极低的抖动与近乎零丢包。
+        </p>
+
+        <h2>三、现代代理协议栈演进：为什么 2026—2027 年都在升级？</h2>
+        <p>
+          线路决定了“路有多宽、堵不堵车”，而<strong>代理协议</strong>决定了“跑在路上的数据包伪装得像不像正常流量、弱网下重传效率高不高”。过去十年代理协议经历了四代演进：
+        </p>
+        <ol>
+          <li><strong>第一代（Shadowsocks / SS AEAD）</strong>：结构极简、加解密开销低，适合软路由或低功耗设备运行，但在公网直连环境下抗主动探测能力较弱；目前在 IPLC/IEPL 内网专线中依然因轻量高效而被广泛使用。</li>
+          <li><strong>第二代（VMess / Trojan）</strong>：Trojan 通过模拟标准 HTTPS（TLS 1.2/1.3）流量特征曾长期主导机场生态，配合正规域名证书，兼容性覆盖几乎所有客户端。</li>
+          <li><strong>第三代（VLESS + Reality）</strong>：目前现代客户端（Clash Verge Rev、FlClash、V2RayN、NekoBox、Shadowrocket）重点支持的协议。Reality 省去了服务端自建域名与申请 TLS 证书的繁琐，直接借用真实海外大型网站的 TLS 指纹进行握手伪装，抗阻断能力显著增强。</li>
+          <li><strong>第四代（Hysteria2 / TUIC v5）</strong>：基于 UDP 与 QUIC 协议构建，内置激进且智能的拥塞控制算法。在跨国高丢包链路或手机 4G/5G 弱网切换场景下，Hysteria2 的单线程吞吐量和网页加载速度往往能数倍于传统 TCP 协议。但需注意：少数高校校园网或公司内网会全局屏蔽 UDP 流量，此时在客户端切换回 Trojan 或 VLESS TCP 节点即可。</li>
+        </ol>
+
+        <h2>四、节点数量、入口机与落地机：看懂机场的后台架构</h2>
+        <p>
+          一套成熟的专线机场并非“买一台海外服务器直接给你连”，而是由<strong>入口机（Entry）</strong>和<strong>落地机（Exit）</strong>两部分组成：
+        </p>
+        <ul>
+          <li><strong>入口机</strong>位于国内（如深圳、广州、上海、北京等），负责承接你的本地连接并送入 IPLC/IEPL 专线。好的机场会部署<strong>多入口冗余</strong>（例如闪电鼠主打的双入口冗余设计，或大佬云的多地 BGP 入口），防止单一国内机房维护时全站断网。</li>
+          <li><strong>落地机</strong>位于海外目标地区（香港、日本、新加坡、台湾、美国、英国等），决定了你访问海外网站时对方看到的 IP 归属地与纯净度。</li>
+        </ul>
+        <p>
+          <strong>如何识别节点数量注水？</strong> 有些机场会把同一台香港落地机分别绑定 5 个国内不同入口、再开放 3 种不同协议端口，在列表里就能凑出 15 个节点名称。因此评估节点规模时，更应该关注：香港、日本、新加坡、台湾、美国这五大高频地区各自有多少条<strong>不同机房/不同 ASN 的独立落地</strong>，以及是否明确区分了“日常高速节点”与“非香港 AI/流媒体节点”。
+        </p>
+
+        <h2>五、流量倍率（Multiplier）与“真实单 GB 成本”</h2>
+        <p>
+          后台流量扣减遵循公式：<code>实际扣减流量 = 真实使用流量 × 节点倍率</code>。常见倍率分为三档：
+        </p>
+        <ul>
+          <li><strong>1x 标准倍率</strong>：用 1GB 扣 1GB。例如边缘节点、极连云、光年梯均明确标注全系 1x 倍率，账面 45GB 或 100GB 就是实打实的可用额度，最不容易踩坑。</li>
+          <li><strong>1.5x—3x 高倍率</strong>：部分服务商为平衡昂贵的专线或原生住宅 IP 成本，会对特定节点设置高倍率。如果未注意节点名后缀的 <code>[2x]</code> 标识而拿去下载大文件，流量会以双倍速度耗尽。</li>
+          <li><strong>0.5x 低倍率</strong>：通常用于普通直连或大带宽冷门落地节点，适合拉取开源镜像、备份文件等对延迟不敏感的大流量任务。</li>
+        </ul>
+
+        <h2>六、客户端分流核心概念：Rule 模式、TUN 与 Fake-IP DNS</h2>
+        <p>
+          买了优质专线之后，本地客户端如果配置不当，依然会导致“国内网站变慢”或“终端连不上”。现代 Mihomo 与 sing-box 客户端有三个核心机制必须了解：
+        </p>
+        <ul>
+          <li><strong>Rule（规则分流）vs Global（全局）</strong>：日常务必保持 <code>Rule</code> 模式。客户端通过内置的 GeoSite（域名库）与 GeoIP（IP 段库）自动让国内应用与国产 AI（如 DeepSeek）直连（DIRECT），只将海外域名送入代理。</li>
+          <li><strong>系统代理（System Proxy）vs TUN 虚拟网卡</strong>：系统代理只接管浏览器等主动读取系统端口的程序；开启 <strong>TUN 模式</strong> 后，客户端会在系统底层建立虚拟网卡，使终端 CLI（Git/npm/Python/Docker）与所有桌面应用全部受规则保护。</li>
+          <li><strong>Fake-IP vs Redir-Host</strong>：传统 Redir-Host 需要先向远端发起真实 DNS 查询再返回 IP，存在首屏延迟与 DNS 污染风险；<strong>Fake-IP</strong> 会立刻返回一个 <code>198.18.0.0/16</code> 保留网段假 IP，把域名解析推迟到远端落地机执行，既防污染又大幅加快网页打开速度。</li>
+        </ul>
+
+        <h2>七、已核验 12 家品牌线路架构与倍率总览</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>节点规模</th>
+              <th>线路架构</th>
+              <th>倍率与设备限制</th>
+              <th>档案入口</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BRANDS.map((b) => (
+              <tr>
+                <td><strong>{b.name}</strong> ({b.englishName})</td>
+                <td>{b.nodeCountDisplay}</td>
+                <td>{b.lineType}</td>
+                <td>{b.multiplierRule} · {b.deviceLimit}</td>
+                <td><a href={`/brands/${b.slug}/`}>查看档案 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <blockquote>
+          <strong>下一步建议：</strong> 如果你已经看懂了线路与倍率的区别，可以前往 <a href="/plans/">套餐价格对比页</a> 算清月付与年付折算成本，或前往 <a href="/faq/">150 问全解问题库</a> 检索具体配置与报错答案。
+        </blockquote>
+      </div>
+      </div>
+
+      <DashboardSidebar />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wiki-wrap { padding: 28px 0 32px; }
+  h1 { margin: 10px 0 8px; font-size: clamp(1.45rem, 2.2vw, 1.95rem); color: var(--deep-blue); }
+  .wiki-lead { margin: 0 0 22px; color: var(--text-muted); }
+  .wiki-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .wiki-card {
+    padding: 18px;
+    border-radius: 18px;
+    background: var(--pastel-sky);
+    border: 1px solid var(--pastel-sky-border);
+    color: var(--text-main);
+  }
+  .wiki-card:nth-child(2) { background: var(--pastel-butter); border-color: var(--pastel-butter-border); }
+  .wiki-card:nth-child(3) { background: var(--pastel-mint); border-color: var(--pastel-mint-border); }
+  .wiki-card:nth-child(4) { background: var(--pastel-lilac); border-color: var(--pastel-lilac-border); }
+  .wiki-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+  .wiki-card h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--deep-blue); }
+  .wiki-card p { margin: 0; font-size: 0.86rem; color: var(--text-muted); }
+  @media (max-width: 680px) { .wiki-grid { grid-template-columns: 1fr; } }
+</style>

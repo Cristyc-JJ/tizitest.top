@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CHANGE_LOG } from '../../data/change-log';
+import { SOURCES } from '../../data/sources';
+import { KEYWORD_MAP } from '../../data/keywords';
+---
+
+<BaseLayout
+  title="2026—2027 年度测评报告与品牌资料核验体系｜梯子测站"
+  description="公开梯子测站（TiziTest.top）资料核验方法、官方 Logo 来源清单、全站更新记录与 SEO 关键词无内耗映射矩阵。"
+  canonicalPath="/report/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '年度测评报告与核验体系', url: '/report/' },
+  ]}
+>
+  <section class="rep-wrap">
+    <div class="container stack-rep">
+      <div class="tt-card tt-card-glow rep-card">
+        <span class="badge badge-blue">VERIFICATION SYSTEM</span>
+        <h1>年度测评报告与品牌资料核验体系</h1>
+        <p>梯子测站坚持“让每一次选择，都有依据”的建站原则：不伪造实时测速次数、不虚构在线节点数、不把年付折算价写成月付价格、不把过时历史套餐冒充在售套餐。</p>
+      </div>
+
+      <div id="changelog" class="tt-card rep-card">
+        <h2>一、数据库更新日志</h2>
+        <div class="log-list">
+          {CHANGE_LOG.map((entry) => (
+            <div class="log-item">
+              <div class="log-meta">
+                <span class="badge badge-blue">{entry.category}</span>
+                <span class="log-date">{entry.date}</span>
+              </div>
+              <h3>{entry.title}</h3>
+              <p>{entry.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="tt-card rep-card">
+        <h2>二、官方资料与真实 Logo 来源登记表</h2>
+        <div class="table-scroll">
+          <table class="rep-table">
+            <thead>
+              <tr>
+                <th>类别</th>
+                <th>名称</th>
+                <th>本地资产路径</th>
+                <th>官方来源 URL</th>
+                <th>核验日期</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SOURCES.map((s) => (
+                <tr>
+                  <td><span class="badge badge-gray">{s.entityType}</span></td>
+                  <td><strong>{s.name}</strong></td>
+                  <td><code>{s.assetPath ?? '—'}</code></td>
+                  <td class="url-cell"><a href={s.sourceUrl} target="_blank" rel="noopener noreferrer">{s.sourceUrl}</a></td>
+                  <td>{s.verifiedAt}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tt-card rep-card">
+        <h2>三、站内关键词到 URL 映射（防内耗架构）</h2>
+        <div class="table-scroll">
+          <table class="rep-table">
+            <thead>
+              <tr>
+                <th>URL</th>
+                <th>页面主题</th>
+                <th>核心关键词</th>
+                <th>搜索意图</th>
+              </tr>
+            </thead>
+            <tbody>
+              {KEYWORD_MAP.map((k) => (
+                <tr>
+                  <td><a href={k.url}>{k.url}</a></td>
+                  <td>{k.pageTitle}</td>
+                  <td><strong>{k.primaryKeyword}</strong></td>
+                  <td><span class="badge badge-purple">{k.intent}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .rep-wrap { padding: 28px 0 24px; }
+  .stack-rep { display: grid; gap: 20px; }
+  .rep-card { padding: 26px 28px; }
+  h1 { margin: 10px 0 8px; font-size: clamp(1.45rem, 2.2vw, 1.95rem); color: var(--deep-blue); }
+  h2 { margin: 0 0 16px; font-size: 1.24rem; color: var(--deep-blue); }
+  .log-list { display: grid; gap: 12px; }
+  .log-item { padding: 16px; border-radius: 16px; background: var(--bg-page); border: 1px solid var(--border-light); }
+  .log-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .log-date { font-size: 0.82rem; color: var(--text-subtle); }
+  .log-item h3 { margin: 0 0 4px; font-size: 1rem; color: var(--deep-blue); }
+  .log-item p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
+  .table-scroll { overflow-x: auto; }
+  .rep-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  .rep-table th { text-align: left; padding: 10px 12px; background: var(--glacier-blue); color: var(--deep-blue); }
+  .rep-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-light); }
+  .url-cell { max-width: 340px; word-break: break-all; }
+  @media (max-width: 720px) { .rep-card { padding: 20px 16px; } }
+</style>

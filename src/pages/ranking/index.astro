@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RankingBoard from '../../components/RankingBoard.astro';
+import DashboardSidebar from '../../components/DashboardSidebar.astro';
+import { TIER_DEFINITIONS, RANKING_META } from '../../data/ranking';
+import { BRANDS } from '../../data/brands';
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026—2027 梯子推荐排行榜',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((brand) => ({
+    '@type': 'ListItem',
+    position: brand.rank,
+    name: `${brand.name} (${brand.englishName})`,
+    url: `https://tizitest.top/brands/${brand.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="2026—2027 梯子推荐排行榜｜梯子测站 TiziTest"
+  description="梯子测站 2026—2027 梯子推荐排行榜：依据套餐透明度、核验完整度与客户端兼容性整理 12 家梯子品牌，S/A/B 分级公开透明。"
+  canonicalPath="/ranking/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '梯子推荐排行榜', url: '/ranking/' },
+  ]}
+  jsonLd={itemListSchema}
+>
+  <section class="page-head">
+    <div class="container tt-card tt-card-glow page-head-card">
+      <div class="eyebrow-row">
+        <span class="badge badge-blue">CORE RANKING</span>
+        <span class="badge badge-green">核验更新：{RANKING_META.lastUpdated}</span>
+      </div>
+      <h1>2026—2027 梯子推荐排行榜</h1>
+      <p>{RANKING_META.methodology}</p>
+      <div class="tier-summary-grid">
+        {TIER_DEFINITIONS.map((t) => (
+          <div class="tier-box">
+            <div class="tier-box-head">
+              <strong>{t.title}</strong>
+              <span class="badge badge-gray">{t.badgeText}</span>
+            </div>
+            <p>{t.description}</p>
+            <ul>
+              {t.criteria.map((c) => <li>{c}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="container dashboard-grid">
+      <RankingBoard />
+      <DashboardSidebar />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding: 26px 0 16px;
+  }
+  .page-head-card {
+    padding: 28px 30px;
+  }
+  .eyebrow-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    color: var(--deep-blue);
+  }
+  .page-head-card > p {
+    margin: 0 0 20px;
+    color: var(--text-muted);
+    max-width: 900px;
+  }
+  .tier-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .tier-box {
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+    border-radius: 18px;
+    padding: 16px;
+  }
+  .tier-box-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .tier-box-head strong {
+    color: var(--deep-blue);
+    font-size: 0.96rem;
+  }
+  .tier-box p {
+    margin: 0 0 8px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  .tier-box ul {
+    margin: 0;
+    padding-left: 1.1em;
+    font-size: 0.8rem;
+    color: var(--text-main);
+    display: grid;
+    gap: 4px;
+  }
+  .page-body {
+    padding: 10px 0 24px;
+  }
+  @media (max-width: 920px) {
+    .tier-summary-grid {
+      grid-template-columns: 1fr;
+    }
+    .page-head-card {
+      padding: 20px 16px;
+    }
+  }
+</style>

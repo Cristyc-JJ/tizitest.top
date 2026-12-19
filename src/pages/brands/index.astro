@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+---
+
+<BaseLayout
+  title="12 家梯子品牌资料档案库｜梯子测站 TiziTest"
+  description="梯子测站收录边缘节点、极连云、光年梯、速界、快狸、可信云、云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速 12 家独立品牌档案与官方核验记录。"
+  canonicalPath="/brands/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '品牌档案库', url: '/brands/' },
+  ]}
+>
+  <section class="hub-head">
+    <div class="container tt-card tt-card-glow hub-card">
+      <span class="badge badge-blue">BRAND DATABASE · 12 ARCHIVES</span>
+      <h1>梯子品牌资料档案库（12 家独立收录）</h1>
+      <p>每家品牌均设有独立档案、独立简介与独立核验视角。未能在公开未登录页面获取的参数统一标为“暂无公开资料”，杜绝模板替换与数据编造。</p>
+    </div>
+  </section>
+
+  <section class="hub-body">
+    <div class="container brands-grid">
+      {BRANDS.map((brand) => (
+        <article class:list={['tt-card brand-card', { 'brand-card-featured': brand.isFeaturedPromo }]}>
+          <div class="bc-top">
+            <div class="bc-id">
+              <img src={brand.logoPath} alt={`${brand.name} Logo`} class="bc-logo-img" width="46" height="46" loading="lazy" />
+              <div>
+                <div class="bc-title-row">
+                  <h2><a href={`/brands/${brand.slug}/`}>{brand.name}</a></h2>
+                  <span class="bc-en">{brand.englishName}</span>
+                </div>
+                <span class:list={['badge', brand.isFeaturedPromo ? 'badge-blue' : 'badge-gray']}>{brand.tierLabel}</span>
+              </div>
+            </div>
+            <span class="bc-rank">#{brand.rank}</span>
+          </div>
+
+          <p class="bc-summary">{brand.summary}</p>
+
+          <dl class="bc-specs">
+            <div><dt>月付价格</dt><dd>{brand.monthlyPriceDisplay}</dd></div>
+            <div><dt>节点数量</dt><dd>{brand.nodeCountDisplay}</dd></div>
+            <div><dt>核验状态</dt><dd>{brand.status}（{brand.verifiedAt}）</dd></div>
+          </dl>
+
+          <div class="bc-actions">
+            <a href={`/brands/${brand.slug}/`} class="btn btn-deep btn-sm">完整品牌档案 &gt;</a>
+            <a
+              href={brand.affiliateUrl}
+              target="_blank"
+              rel="noopener noreferrer sponsored nofollow"
+              class="btn btn-soft btn-sm"
+            >
+              官方入口 ↗
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hub-head { padding: 26px 0 18px; }
+  .hub-card { padding: 28px 30px; }
+  h1 { margin: 10px 0 8px; font-size: clamp(1.45rem, 2.2vw, 1.95rem); color: var(--deep-blue); }
+  .hub-card p { margin: 0; color: var(--text-muted); max-width: 880px; }
+  .brands-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .brand-card {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .brand-card-featured {
+    border-color: rgba(49, 93, 220, 0.35);
+    background: linear-gradient(155deg, rgba(220, 235, 255, 0.4) 0%, #FFFFFF 55%);
+  }
+  .bc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .bc-id { display: flex; gap: 12px; align-items: center; }
+  .bc-logo-img {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    object-fit: cover;
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    flex-shrink: 0;
+  }
+  .bc-title-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
+  .bc-title-row h2 { margin: 0; font-size: 1.1rem; }
+  .bc-title-row a { color: var(--deep-blue); }
+  .bc-en { font-size: 0.78rem; color: var(--text-subtle); }
+  .bc-rank { font-weight: 800; color: var(--brand-blue); font-size: 1.05rem; }
+  .bc-summary { margin: 0; font-size: 0.87rem; color: var(--text-muted); line-height: 1.65; flex: 1; }
+  .bc-specs {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--bg-page);
+    display: grid;
+    gap: 6px;
+    font-size: 0.82rem;
+  }
+  .bc-specs div { display: flex; justify-content: space-between; gap: 8px; }
+  .bc-specs dt { color: var(--text-subtle); font-weight: 600; }
+  .bc-specs dd { margin: 0; color: var(--deep-blue); font-weight: 700; text-align: right; }
+  .bc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-sm { padding: 8px 12px; font-size: 0.82rem; }
+  @media (max-width: 1080px) { .brands-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 660px) { .brands-grid { grid-template-columns: 1fr; } .hub-card { padding: 20px 16px; } }
+</style>

@@ -1,0 +1,330 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroDashboard from '../components/HeroDashboard.astro';
+import RankingBoard from '../components/RankingBoard.astro';
+import DashboardSidebar from '../components/DashboardSidebar.astro';
+import EdgeNovaFlagship from '../components/EdgeNovaFlagship.astro';
+import { BRANDS } from '../data/brands';
+import { CLIENTS } from '../data/clients';
+import { AI_TOOLS } from '../data/ai-tools';
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026—2027 梯子推荐排行榜',
+  itemListOrder: 'https://schema.org/ItemListOrderAscending',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((brand) => ({
+    '@type': 'ListItem',
+    position: brand.rank,
+    name: `${brand.name} (${brand.englishName})`,
+    url: `https://tizitest.top/brands/${brand.slug}/`,
+  })),
+};
+
+const topicBlocks = [
+  { title: '梯子推荐榜', desc: 'S/A/B 分级与实时核验状态', href: '/ranking/', tag: '核心榜单' },
+  { title: '2026 年度榜', desc: '2026 品牌资料总结与价格观察', href: '/ranking/2026/', tag: '年度专题' },
+  { title: '2027 前瞻榜', desc: '2027 选购前瞻与协议兼容趋势', href: '/ranking/2027/', tag: '前瞻指南' },
+  { title: '12 家品牌档案', desc: '独立品牌资料与缺失字段清单', href: '/brands/', tag: '资料库' },
+  { title: '套餐价格对比', desc: '月付体验与年付折算成本拆解', href: '/plans/', tag: '对比决策' },
+  { title: '客户端中心', desc: '10 款客户端真实 Logo 与导入教程', href: '/clients/', tag: '官方入口' },
+  { title: 'AI 工具导航', desc: 'ChatGPT / Claude / Gemini 访问须知', href: '/ai/', tag: 'AI 指南' },
+  { title: '线路与节点百科', desc: '倍率规则、线路类型与节点判断', href: '/wiki/', tag: '技术百科' },
+  { title: '梯子问题库', desc: '连接失败排查与购买避坑问答', href: '/faq/', tag: '排障支持' },
+  { title: '年度核验报告', desc: '资料来源、更新日志与方法论', href: '/report/', tag: '核验体系' },
+];
+---
+
+<BaseLayout
+  title="梯子测站 TiziTest｜2026—2027 梯子推荐排行榜 · VPN 测评与品牌资料核验"
+  description="梯子测站（TiziTest.top）专注于 2026—2027 梯子推荐排行榜、边缘节点等 12 家梯子品牌资料核验、套餐价格对比、客户端官方教程与 AI 工具网络访问指南。"
+  canonicalPath="/"
+  jsonLd={itemListSchema}
+>
+  <HeroDashboard />
+
+  <section class="section-space">
+    <div class="container dashboard-grid">
+      <RankingBoard />
+      <DashboardSidebar />
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="container">
+      <EdgeNovaFlagship />
+    </div>
+  </section>
+
+  <!-- 客户端真实 Logo 展示区 -->
+  <section class="section-space">
+    <div class="container tt-card section-card">
+      <div class="section-head">
+        <div>
+          <span class="badge badge-blue">OFFICIAL CLIENTS & CORES</span>
+          <h2>代理客户端与底层内核中心</h2>
+          <p>全部采用官方 GitHub 仓库或 App Store 真实图标，明确区分图形客户端与底层代理内核。</p>
+        </div>
+        <a href="/clients/" class="btn btn-soft">查看全部 10 款客户端 →</a>
+      </div>
+
+      <div class="logo-grid">
+        {CLIENTS.map((client) => (
+          <a href={`/clients/${client.slug}/`} class="logo-tile">
+            <img src={client.logoPath} alt={`${client.name} 官方图标`} width="44" height="44" loading="lazy" />
+            <div class="logo-tile-text">
+              <strong>{client.name}</strong>
+              <span>{client.category} · {client.platforms.slice(0, 2).join('/')}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- AI 工具真实 Logo 展示区 -->
+  <section class="section-space">
+    <div class="container tt-card section-card">
+      <div class="section-head">
+        <div>
+          <span class="badge badge-purple">AI ACCESS DIRECTORY</span>
+          <h2>AI 工具导航与网络连接须知</h2>
+          <p>收录主流 AI 服务官方入口与区域限制常识，客观说明网络要求，不虚构解锁承诺。</p>
+        </div>
+        <a href="/ai/" class="btn btn-soft">进入 AI 工具中心 →</a>
+      </div>
+
+      <div class="ai-grid">
+        {AI_TOOLS.map((tool) => (
+          <a href="/ai/" class="ai-tile">
+            <div class="ai-tile-top">
+              <img src={tool.logoPath} alt={`${tool.name} 官方标志`} width="32" height="32" loading="lazy" />
+              <div>
+                <strong>{tool.name}</strong>
+                <span>{tool.provider}</span>
+              </div>
+            </div>
+            <p>{tool.accessRequirement}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 全站专题矩阵入口 -->
+  <section class="section-space">
+    <div class="container tt-card section-card">
+      <div class="section-head">
+        <div>
+          <span class="badge badge-green">FULL CONTENT MATRIX</span>
+          <h2>全站内容专题与核心指南</h2>
+          <p>覆盖梯子选购、稳定指南、便宜套餐对比、线路科普、客户端教程与故障排查。</p>
+        </div>
+        <a href="/guides/" class="btn btn-primary">浏览全部专题文章 →</a>
+      </div>
+
+      <div class="matrix-grid">
+        {topicBlocks.map((item) => (
+          <a href={item.href} class="matrix-item">
+            <span class="badge badge-gray">{item.tag}</span>
+            <strong>{item.title}</strong>
+            <p>{item.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section-space {
+    padding: 12px 0 18px;
+  }
+
+  .section-card {
+    padding: 26px 28px;
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .section-head h2 {
+    margin: 8px 0 4px;
+    font-size: 1.38rem;
+    color: var(--deep-blue);
+    font-weight: 800;
+  }
+
+  .section-head p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .logo-tile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 18px;
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+    color: var(--deep-blue);
+  }
+
+  .logo-tile:hover {
+    background: var(--glacier-blue);
+    transform: translateY(-2px);
+  }
+
+  .logo-tile img {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    object-fit: contain;
+    background: #FFFFFF;
+    padding: 4px;
+    flex-shrink: 0;
+  }
+
+  .logo-tile-text strong {
+    display: block;
+    font-size: 0.9rem;
+    line-height: 1.3;
+  }
+
+  .logo-tile-text span {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .ai-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .ai-tile {
+    padding: 16px;
+    border-radius: 18px;
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+    color: var(--text-main);
+  }
+
+  .ai-tile:hover {
+    background: #FFFFFF;
+    box-shadow: var(--shadow-card);
+    border-color: rgba(49, 93, 220, 0.22);
+  }
+
+  .ai-tile-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .ai-tile-top img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    padding: 4px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+  }
+
+  .ai-tile-top strong {
+    display: block;
+    font-size: 0.94rem;
+    color: var(--deep-blue);
+  }
+
+  .ai-tile-top span {
+    font-size: 0.74rem;
+    color: var(--text-subtle);
+  }
+
+  .ai-tile p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .matrix-item {
+    padding: 16px;
+    border-radius: 18px;
+    background: var(--pastel-slate);
+    border: 1px solid var(--pastel-slate-border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .matrix-item:nth-child(5n+1) { background: var(--pastel-peach); border-color: var(--pastel-peach-border); }
+  .matrix-item:nth-child(5n+2) { background: var(--pastel-butter); border-color: var(--pastel-butter-border); }
+  .matrix-item:nth-child(5n+3) { background: var(--pastel-sky); border-color: var(--pastel-sky-border); }
+  .matrix-item:nth-child(5n+4) { background: var(--pastel-mint); border-color: var(--pastel-mint-border); }
+  .matrix-item:nth-child(5n+5) { background: var(--pastel-lilac); border-color: var(--pastel-lilac-border); }
+
+  .matrix-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .matrix-item strong {
+    font-size: 0.96rem;
+    color: var(--deep-blue);
+  }
+
+  .matrix-item p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 1120px) {
+    .logo-grid,
+    .matrix-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ai-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .section-card {
+      padding: 18px 14px;
+    }
+    .logo-grid,
+    .ai-grid,
+    .matrix-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.id.localeCompare(b.id));
+const categories = ['全部', '年度榜单', '选购对比', '线路百科', '客户端教程', '排障与AI'];
+---
+
+<BaseLayout
+  title="梯子专题文章与教程百科全集｜梯子测站 TiziTest"
+  description="收录梯子测站 16 篇核心专题：梯子推荐、2026/2027 榜单解读、选购避坑、套餐对比、流量倍率、线路类型、Clash Verge Rev 与 Shadowrocket 教程、连接排查与 AI 网络指南。"
+  canonicalPath="/guides/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '专题文章', url: '/guides/' },
+  ]}
+>
+  <section class="g-head">
+    <div class="container tt-card tt-card-glow g-card">
+      <span class="badge badge-blue">EDITORIAL GUIDES · {guides.length} ARTICLES</span>
+      <h1>梯子专题文章与实用教程中心</h1>
+      <p>每篇文章均对应独立搜索意图与主关键词，拒绝重复观点堆砌，提供可核验的选购逻辑与操作步骤。</p>
+      <div class="cat-pills" id="tt-guide-cats">
+        {categories.map((cat, idx) => (
+          <button type="button" class:list={['cat-btn', { active: idx === 0 }]} data-cat={cat}>
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="g-body">
+    <div class="container guides-grid" id="tt-guides-grid">
+      {guides.map((g) => (
+        <article class="tt-card guide-tile" data-cat={g.data.category}>
+          <div class="gt-top">
+            <span class="badge badge-blue">{g.data.category}</span>
+            <span class="gt-time">{g.data.readTime}</span>
+          </div>
+          <h2><a href={`/guides/${g.id}/`}>{g.data.title}</a></h2>
+          <p>{g.data.description}</p>
+          <div class="gt-foot">
+            <span>核心词：{g.data.primaryKeyword}</span>
+            <a href={`/guides/${g.id}/`}>阅读全文 →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const btns = document.querySelectorAll('#tt-guide-cats .cat-btn');
+  const cards = document.querySelectorAll('#tt-guides-grid .guide-tile');
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      btns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.getAttribute('data-cat');
+      cards.forEach((c) => {
+        const el = c as HTMLElement;
+        el.style.display = cat === '全部' || el.dataset.cat === cat ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+<style>
+  .g-head { padding: 26px 0 18px; }
+  .g-card { padding: 28px 30px; }
+  h1 { margin: 10px 0 8px; font-size: clamp(1.45rem, 2.2vw, 1.95rem); color: var(--deep-blue); }
+  .g-card p { margin: 0 0 16px; color: var(--text-muted); }
+  .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cat-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-light);
+    background: var(--bg-page);
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.84rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .cat-btn.active {
+    background: var(--brand-blue);
+    color: #FFFFFF;
+    border-color: var(--brand-blue);
+  }
+  .guides-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .guide-tile { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .gt-top { display: flex; justify-content: space-between; align-items: center; }
+  .gt-time { font-size: 0.78rem; color: var(--text-subtle); }
+  .guide-tile h2 { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+  .guide-tile h2 a { color: var(--deep-blue); }
+  .guide-tile p { margin: 0; font-size: 0.86rem; color: var(--text-muted); line-height: 1.65; flex: 1; }
+  .gt-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-light);
+    font-size: 0.8rem;
+    color: var(--text-subtle);
+  }
+  .gt-foot a { font-weight: 700; }
+  @media (max-width: 1020px) { .guides-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .guides-grid { grid-template-columns: 1fr; } .g-card { padding: 20px 16px; } }
+</style>

@@ -1,0 +1,392 @@
+---
+import { FEATURED_BRAND } from '../data/brands';
+import { CLIENTS } from '../data/clients';
+import { AI_TOOLS } from '../data/ai-tools';
+
+const quickClients = CLIENTS.slice(0, 6);
+const quickAiTools = AI_TOOLS.slice(0, 6);
+---
+
+<aside class="sidebar-stack" aria-label="探索与年度推荐侧栏">
+  <!-- A. 探索优质梯子 -->
+  <section class="tt-glass-card explore-card">
+    <span class="badge badge-purple">TIZITEST EXPLORER</span>
+    <h2>寻找适合自己的梯子</h2>
+    <p>根据预算、客户端、套餐周期和使用需求筛选品牌，避开模糊宣传与虚假节点数。</p>
+    <a href="/plans/" class="btn btn-primary explore-btn">开始选购 →</a>
+  </section>
+
+  <!-- B. 年度推荐专区 -->
+  <section class="tt-card sidebar-card">
+    <div class="sidebar-head">
+      <h2>2026—2027 年度梯子推荐</h2>
+      <span class="badge badge-blue">专题入口</span>
+    </div>
+    <div class="year-links">
+      <a href="/ranking/" class="year-item">
+        <div>
+          <strong>年度推荐总榜</strong>
+          <span>S/A/B 分级与实时资料状态</span>
+        </div>
+        <span>→</span>
+      </a>
+      <a href="/ranking/2026/" class="year-item">
+        <div>
+          <strong>2026 年度品牌资料总结</strong>
+          <span>2026 套餐价格与线路观察</span>
+        </div>
+        <span>→</span>
+      </a>
+      <a href="/ranking/2027/" class="year-item">
+        <div>
+          <strong>2027 梯子选购前瞻</strong>
+          <span>协议趋势与客户端兼容性</span>
+        </div>
+        <span>→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- C. 商业合作专区 -->
+  <section class="tt-card sidebar-card">
+    <div class="sidebar-head">
+      <h2>品牌展示与合作专区</h2>
+      <span class="badge badge-amber">广告展位</span>
+    </div>
+    <p class="coop-note">独立于资料核验逻辑之外，所有商业合作均明确标注“广告展位”，不伪装为编辑评价。</p>
+
+    <div class="promo-slot promo-slot-featured">
+      <div class="promo-slot-top">
+        <div class="promo-brand">
+          <img
+            src={FEATURED_BRAND.logoPath}
+            alt={`${FEATURED_BRAND.name} Logo`}
+            class="promo-logo-img"
+            width="38"
+            height="38"
+          />
+          <div>
+            <strong>{FEATURED_BRAND.name} {FEATURED_BRAND.englishName}</strong>
+            <span>全线 IPLC 专线 · 200+ 节点</span>
+          </div>
+        </div>
+        <span class="badge badge-amber">主推</span>
+      </div>
+      <p class="promo-copy">
+        最低 <strong>¥5.9/月</strong>（45GB 年付用券折算）；<strong>限时体验月付 ¥15/月</strong>；标准 120GB 月付 ¥22（8折码 <code>xk808</code>）。
+      </p>
+      <div class="promo-actions">
+        <a href="/brands/edgenova/" class="btn btn-soft btn-xs">品牌报告</a>
+        <a
+          href={FEATURED_BRAND.affiliateUrl}
+          target="_blank"
+          rel="noopener noreferrer sponsored nofollow"
+          class="btn btn-primary btn-xs"
+        >
+          官方注册 ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="coop-empty">
+      <strong>其余商业展示位开放核验入驻</strong>
+      <span>仅接受可公开核验套餐与退款条款的服务商</span>
+    </div>
+  </section>
+
+  <!-- D. 客户端工具快速入口 -->
+  <section class="tt-card sidebar-card">
+    <div class="sidebar-head">
+      <h2>官方客户端与内核</h2>
+      <a href="/clients/" class="badge badge-blue">全部 10 款 →</a>
+    </div>
+    <div class="mini-asset-grid">
+      {quickClients.map((c) => (
+        <a href={`/clients/${c.slug}/`} class="mini-asset-tile">
+          <img src={c.logoPath} alt={c.name} width="26" height="26" loading="lazy" />
+          <div>
+            <strong>{c.name}</strong>
+            <span>{c.platforms[0]}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- E. AI 工具访问导航 -->
+  <section class="tt-card sidebar-card">
+    <div class="sidebar-head">
+      <h2>AI 工具网络导航</h2>
+      <a href="/ai/" class="badge badge-purple">全部 8 款 →</a>
+    </div>
+    <div class="mini-asset-grid">
+      {quickAiTools.map((t) => (
+        <a href="/ai/" class="mini-asset-tile mini-asset-ai">
+          <img src={t.logoPath} alt={t.name} width="24" height="24" loading="lazy" />
+          <div>
+            <strong>{t.name}</strong>
+            <span>{t.provider}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</aside>
+
+<style>
+  .sidebar-stack {
+    display: grid;
+    gap: 18px;
+  }
+
+  @media (min-width: 1081px) {
+    .sidebar-stack {
+      position: sticky;
+      top: 84px;
+    }
+  }
+
+  .mini-asset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mini-asset-tile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 10px;
+    border-radius: 13px;
+    background: var(--pastel-sky);
+    border: 1px solid var(--pastel-sky-border);
+    color: var(--deep-blue);
+    min-width: 0;
+  }
+
+  .mini-asset-tile:nth-child(2n) {
+    background: var(--pastel-mint);
+    border-color: var(--pastel-mint-border);
+  }
+
+  .mini-asset-tile.mini-asset-ai {
+    background: var(--pastel-lilac);
+    border-color: var(--pastel-lilac-border);
+  }
+
+  .mini-asset-tile.mini-asset-ai:nth-child(2n) {
+    background: var(--pastel-peach);
+    border-color: var(--pastel-peach-border);
+  }
+
+  .mini-asset-tile:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .mini-asset-tile img {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    object-fit: contain;
+    background: #FFFFFF;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+
+  .mini-asset-tile div {
+    min-width: 0;
+  }
+
+  .mini-asset-tile strong {
+    display: block;
+    font-size: 0.78rem;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mini-asset-tile span {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .explore-card {
+    padding: 24px;
+  }
+
+  .explore-card h2 {
+    margin: 12px 0 8px;
+    font-size: 1.32rem;
+    color: var(--deep-blue);
+    font-weight: 800;
+  }
+
+  .explore-card p {
+    margin: 0 0 18px;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    line-height: 1.65;
+  }
+
+  .explore-btn {
+    width: 100%;
+  }
+
+  .sidebar-card {
+    padding: 22px;
+  }
+
+  .sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .sidebar-head h2 {
+    margin: 0;
+    font-size: 1.08rem;
+    color: var(--deep-blue);
+    font-weight: 800;
+  }
+
+  .year-links {
+    display: grid;
+    gap: 10px;
+  }
+
+  .year-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--pastel-blush);
+    border: 1px solid var(--pastel-blush-border);
+    color: var(--deep-blue);
+  }
+
+  .year-item:nth-child(2) {
+    background: var(--pastel-butter);
+    border-color: var(--pastel-butter-border);
+  }
+
+  .year-item:nth-child(3) {
+    background: var(--pastel-mint);
+    border-color: var(--pastel-mint-border);
+  }
+
+  .year-item:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card);
+    color: var(--deep-blue);
+  }
+
+  .year-item strong {
+    display: block;
+    font-size: 0.92rem;
+  }
+
+  .year-item span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .coop-note {
+    margin: 0 0 14px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .promo-slot {
+    padding: 16px;
+    border-radius: 18px;
+    background: var(--pastel-peach);
+    border: 1px solid var(--pastel-peach-border);
+    margin-bottom: 12px;
+  }
+
+  .promo-slot-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .promo-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .promo-logo-img {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    object-fit: cover;
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    flex-shrink: 0;
+  }
+
+  .promo-brand strong {
+    display: block;
+    font-size: 0.94rem;
+    color: var(--deep-blue);
+  }
+
+  .promo-brand span {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--brand-blue);
+  }
+
+  .promo-copy {
+    margin: 0 0 12px;
+    font-size: 0.84rem;
+    color: var(--text-main);
+    line-height: 1.6;
+  }
+
+  .promo-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .btn-xs {
+    padding: 7px 12px;
+    font-size: 0.8rem;
+  }
+
+  .coop-empty {
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px dashed rgba(23, 43, 80, 0.16);
+    background: var(--bg-page);
+    text-align: center;
+  }
+
+  .coop-empty strong {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--deep-blue);
+    margin-bottom: 3px;
+  }
+
+  .coop-empty span {
+    font-size: 0.76rem;
+    color: var(--text-subtle);
+  }
+</style>

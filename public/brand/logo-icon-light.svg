@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="tt-icon-light" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#315DDC"/>
+      <stop offset="100%" stop-color="#8A72D8"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="#FFFFFF" stroke="#DCEBFF" stroke-width="2"/>
+  <rect x="8" y="8" width="48" height="48" rx="12" fill="url(#tt-icon-light)" fill-opacity="0.1"/>
+  <path d="M18 22C18 20.3431 19.3431 19 21 19H43C44.6569 19 46 20.3431 46 22C46 23.6569 44.6569 25 43 25H35V45C35 46.6569 33.6569 48 32 48C30.3431 48 29 46.6569 29 45V25H21C19.3431 25 18 23.6569 18 22Z" fill="#172B50"/>
+  <circle cx="21" cy="22" r="2.2" fill="#315DDC"/>
+  <circle cx="43" cy="22" r="2.2" fill="#8A72D8"/>
+  <circle cx="45" cy="44" r="7.5" fill="#18A77A" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M41.8 44L44 46.2L48.4 41.8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

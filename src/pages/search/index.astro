@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="站内搜索｜梯子测站 TiziTest"
+  description="搜索梯子测站的品牌档案、套餐对比、客户端教程、线路百科与问题库。"
+  canonicalPath="/search/"
+  noindex={true}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '站内搜索', url: '/search/' },
+  ]}
+>
+  <section class="search-wrap">
+    <div class="container prose-shell">
+      <span class="badge badge-blue">PAGEFIND SEARCH</span>
+      <h1>站内全文检索</h1>
+      <p>输入品牌名（如“边缘节点”）、客户端名称（如“Clash Verge Rev”）或技术关键词（如“流量倍率”）快速定位页面。</p>
+      <div id="search" class="pf-box"></div>
+    </div>
+  </section>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.PagefindUI) {
+        new window.PagefindUI({
+          element: '#search',
+          showSubResults: true,
+          translations: {
+            placeholder: '搜索品牌、套餐、客户端或教程...',
+            zero_results: '未找到与 [SEARCH_TERM] 相关的结果',
+          },
+        });
+      }
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .search-wrap { padding: 28px 0 36px; }
+  h1 { margin: 10px 0 8px; font-size: clamp(1.45rem, 2.2vw, 1.95rem); color: var(--deep-blue); }
+  .pf-box { margin-top: 20px; }
+</style>

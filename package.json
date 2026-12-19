@@ -1,0 +1,24 @@
+{
+  "name": "tizitest-top",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "TiziTest.top | 梯子测站 - 梯子推荐排行榜、VPN 测评、年度榜单与品牌资料核验平台",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && npx.cmd pagefind --site dist",
+    "preview": "astro preview",
+    "check": "astro check",
+    "audit:seo": "node C:/Users/Administrator/.gemini/config/skills/bing-blog-seo/scripts/check.mjs dist https://tizitest.top",
+    "audit:overlap": "node C:/Users/Administrator/.gemini/config/skills/bing-blog-seo/scripts/overlap.mjs src/content"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.11",
+    "@astrojs/sitemap": "^3.3.0",
+    "astro": "^5.5.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "pagefind": "^1.3.0",
+    "typescript": "^5.8.2"
+  }
+}

@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RankingBoard from '../../components/RankingBoard.astro';
+import DashboardSidebar from '../../components/DashboardSidebar.astro';
+import EdgeNovaFlagship from '../../components/EdgeNovaFlagship.astro';
+---
+
+<BaseLayout
+  title="2026 梯子推荐榜与年度品牌资料总结｜梯子测站 TiziTest"
+  description="2026 梯子推荐榜：总结 2026 年度 12 家梯子品牌档案透明度、月付体验与年付折算价格结构，以及线路资料整理。"
+  canonicalPath="/ranking/2026/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '梯子推荐排行榜', url: '/ranking/' },
+    { name: '2026 年度榜', url: '/ranking/2026/' },
+  ]}
+>
+  <section class="year-head">
+    <div class="container tt-card tt-card-glow year-card">
+      <div class="badge-row">
+        <span class="badge badge-blue">2026 年度专题</span>
+        <span class="badge badge-green">资料来源：官方可核验记录</span>
+        <span class="badge badge-gray">更新时间：2026-12-19</span>
+      </div>
+      <h1>2026 梯子推荐榜与年度品牌资料总结</h1>
+      <p class="lead">
+        2026 年中文梯子市场呈现“前端面板单页化、登录前隐藏公开价目、客户端向 Mihomo 与 sing-box 集中”三大特征。本页面整理 2026 年度 12 家品牌的公开核验状况、套餐价格结构与线路披露规范。
+      </p>
+
+      <div class="year-highlights">
+        <div class="yh-item">
+          <h3>2026 年度品牌资料总结</h3>
+          <p>在 12 家已建档品牌中，仅边缘节点（EdgeNova）在公开渠道明确给出了“15 元限时体验月付”与“45GB/月年付折算约 5.9 元/月”两档价格口径，其余 11 家均在未登录注册页隐藏了节点总数与价格表。</p>
+        </div>
+        <div class="yh-item">
+          <h3>2026 套餐价格观察</h3>
+          <p>2026 年用户避坑重点在于区分“年付折算月均价”与“真实月付价格”。部分推广文案会将年付折算价直接写成“5.9 元起”，容易导致只打算短期试用的用户产生预期误差。</p>
+        </div>
+        <div class="yh-item">
+          <h3>2026 年线路资料整理</h3>
+          <p>中转隧道与 IEPL/IPLC 专线仍是高稳定性宣传的核心词汇，但多数品牌未在公开侧提供可核验的 BGP ASN 或入口 SLA 文档，因此本站坚持对未公开线路的品牌标注“暂无公开资料”。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="year-body">
+    <div class="container dashboard-grid">
+      <div class="left-stack">
+        <EdgeNovaFlagship />
+        <RankingBoard
+          title="2026 年度梯子品牌核验清单"
+          subtitle="以下为截至 2026-12-19 的 12 家品牌公开资料核验状态，可按等级与价格公开状态筛选。"
+        />
+      </div>
+      <DashboardSidebar />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .year-head {
+    padding: 26px 0 16px;
+  }
+  .year-card {
+    padding: 28px 30px;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    color: var(--deep-blue);
+  }
+  .lead {
+    margin: 0 0 22px;
+    color: var(--text-muted);
+    max-width: 920px;
+  }
+  .year-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .yh-item {
+    padding: 18px;
+    border-radius: 18px;
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+  }
+  .yh-item h3 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    color: var(--deep-blue);
+  }
+  .yh-item p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+  .year-body {
+    padding: 10px 0 24px;
+  }
+  .left-stack {
+    display: grid;
+    gap: 22px;
+  }
+  @media (max-width: 920px) {
+    .year-highlights {
+      grid-template-columns: 1fr;
+    }
+    .year-card {
+      padding: 20px 16px;
+    }
+  }
+</style>

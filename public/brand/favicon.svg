@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="tt-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#315DDC"/>
+      <stop offset="65%" stop-color="#172B50"/>
+      <stop offset="100%" stop-color="#8A72D8"/>
+    </linearGradient>
+    <linearGradient id="tt-bar" x1="16" y1="18" x2="48" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DCEBFF"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#tt-bg)"/>
+  <circle cx="32" cy="32" r="22" stroke="#DCEBFF" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <path d="M17 21C17 19.3431 18.3431 18 20 18H44C45.6569 18 47 19.3431 47 21C47 22.6569 45.6569 24 44 24H35V46C35 47.6569 33.6569 49 32 49C30.3431 49 29 47.6569 29 46V24H20C18.3431 24 17 22.6569 17 21Z" fill="url(#tt-bar)"/>
+  <circle cx="19" cy="21" r="2.2" fill="#315DDC"/>
+  <circle cx="45" cy="21" r="2.2" fill="#8A72D8"/>
+  <circle cx="46" cy="45" r="8" fill="#18A77A" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M42.5 45L44.8 47.3L49.5 42.6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

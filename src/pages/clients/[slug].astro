@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DashboardSidebar from '../../components/DashboardSidebar.astro';
+import { CLIENTS, type ClientRecord } from '../../data/clients';
+
+export function getStaticPaths() {
+  return CLIENTS.map((client) => ({
+    params: { slug: client.slug },
+    props: { client },
+  }));
+}
+
+const { client } = Astro.props as { client: ClientRecord };
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: `${client.name} 订阅导入与基础配置步骤`,
+  step: client.importSteps.map((text, idx) => ({
+    '@type': 'HowToStep',
+    position: idx + 1,
+    name: `步骤 ${idx + 1}`,
+    text,
+  })),
+};
+---
+
+<BaseLayout
+  title={`${client.name} 官方下载、系统兼容性与订阅导入教程｜梯子测站`}
+  description={`${client.name}（${client.category}）官方入口、支持平台（${client.platforms.join(' / ')}）、底层核心（${client.coreEngine}）与订阅导入教程。`}
+  canonicalPath={`/clients/${client.slug}/`}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '客户端中心', url: '/clients/' },
+    { name: client.name, url: `/clients/${client.slug}/` },
+  ]}
+  jsonLd={howToSchema}
+>
+  <section class="cd-wrap">
+    <div class="container dashboard-grid">
+      <div class="prose-shell">
+      <div class="cd-hero">
+        <img src={client.logoPath} alt={`${client.name} 官方图标`} width="64" height="64" />
+        <div>
+          <div class="cd-badges">
+            <span class="badge badge-blue">{client.category}</span>
+            <span class="badge badge-green">{client.license}</span>
+          </div>
+          <h1>{client.name} 官方下载与配置指南</h1>
+          <p class="cd-sub">{client.summary}</p>
+        </div>
+      </div>
+
+      <div class="cd-specs">
+        <div><strong>支持平台：</strong>{client.platforms.join('、')}</div>
+        <div><strong>底层核心：</strong>{client.coreEngine}</div>
+        <div><strong>官方项目地址：</strong><a href={client.officialUrl} target="_blank" rel="noopener noreferrer">{client.officialUrl} ↗</a></div>
+        <div><strong>图标真实来源：</strong><code>{client.logoSourceUrl}</code></div>
+      </div>
+
+      <div class="prose-content">
+        <h2>核心特性与适用定位</h2>
+        <ul>
+          {client.highlights.map((h) => <li>{h}</li>)}
+        </ul>
+
+        <h2>订阅导入快速步骤</h2>
+        <ol>
+          {client.importSteps.map((s) => <li>{s}</li>)}
+        </ol>
+
+        <h2>客户端与代理内核的区别说明</h2>
+        <p>
+          {client.category === '代理内核'
+            ? `${client.name} 本身属于底层代理内核（Core），负责协议解析、加密传输、DNS 分流与流量转发。日常使用时，普通用户通常通过 Clash Verge Rev、FlClash、Hiddify 或 NekoBox 等图形界面来调用它。`
+            : `${client.name} 属于图形客户端（GUI），负责订阅管理、节点测速展示、规则切换与系统代理接管，其底层实际流量转发由 ${client.coreEngine} 内核执行。`}
+        </p>
+
+        {client.guideSlug && (
+          <p>
+            延伸阅读：<a href={`/guides/${client.guideSlug}/`}>查看 {client.name} 深度图文教程 →</a>
+          </p>
+        )}
+      </div>
+      </div>
+
+      <DashboardSidebar />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cd-wrap { padding: 28px 0 24px; }
+  .cd-hero { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 20px; }
+  .cd-hero img {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    object-fit: contain;
+    background: var(--bg-page);
+    padding: 6px;
+    border: 1px solid var(--border-light);
+    flex-shrink: 0;
+  }
+  .cd-badges { display: flex; gap: 8px; margin-bottom: 6px; }
+  h1 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.1vw, 1.85rem); color: var(--deep-blue); }
+  .cd-sub { margin: 0; color: var(--text-muted); }
+  .cd-specs {
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+    display: grid;
+    gap: 8px;
+    font-size: 0.88rem;
+    margin-bottom: 20px;
+    word-break: break-all;
+  }
+  @media (max-width: 640px) {
+    .cd-hero { flex-direction: column; }
+  }
+</style>
