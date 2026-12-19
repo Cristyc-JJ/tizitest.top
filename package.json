@@ -5,7 +5,7 @@
   "description": "TiziTest.top | 梯子测站 - 梯子推荐排行榜、VPN 测评、年度榜单与品牌资料核验平台",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && npx.cmd pagefind --site dist",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "check": "astro check",
     "audit:seo": "node C:/Users/Administrator/.gemini/config/skills/bing-blog-seo/scripts/check.mjs dist https://tizitest.top",
