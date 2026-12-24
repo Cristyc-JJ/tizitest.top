@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 
 const HOST = 'tizitest.top';
-const KEY = '1ac1af7c1eff4728bb4a8579ed664143';
+const KEY = '7b6a3ddceeee443da29d89725ec74412';
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 
 const xml = fs.readFileSync('dist/sitemap.xml', 'utf8');
