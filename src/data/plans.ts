@@ -26,7 +26,7 @@ export const PLANS: PlanRecord[] = [
     couponStatus: '年付用券立减（以官方结算页优惠券生效金额为准）',
     validityNote: '全站最低单价门槛，适合日常 AI 与办公轻量用户长期使用',
     verificationStatus: '年付折算',
-    sourceUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    sourceUrl: 'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
   },
   {
     id: 'edgenova-trial-monthly',
@@ -39,7 +39,7 @@ export const PLANS: PlanRecord[] = [
     couponStatus: '限时体验特价，支持直接按月购买试错',
     validityNote: '新用户低门槛月付验证全线 IPLC 晚高峰与客户端兼容性',
     verificationStatus: '已核验',
-    sourceUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    sourceUrl: 'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
   },
   {
     id: 'edgenova-standard-120g',
@@ -52,7 +52,7 @@ export const PLANS: PlanRecord[] = [
     couponStatus: '8 折优惠码 xk808',
     validityNote: '全线 IPLC 专线，200+ 节点，不限同时在线设备数',
     verificationStatus: '已核验',
-    sourceUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    sourceUrl: 'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
   },
   {
     id: 'edgenova-forever-200g',
@@ -65,6 +65,6 @@ export const PLANS: PlanRecord[] = [
     couponStatus: '支持按量长期备用，用完为止',
     validityNote: '适合低频备用或跨月不固定流量消耗人群',
     verificationStatus: '已核验',
-    sourceUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    sourceUrl: 'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
   },
 ];

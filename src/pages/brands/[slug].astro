@@ -78,6 +78,7 @@ const articleSchema = {
         <div class="bd-cta">
           <a
             href={brand.affiliateUrl}
+            data-random-urls={brand.affiliateUrls ? JSON.stringify(brand.affiliateUrls) : undefined}
             target="_blank"
             rel="noopener noreferrer sponsored nofollow"
             class="btn btn-primary"

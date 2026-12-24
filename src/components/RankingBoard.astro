@@ -140,6 +140,7 @@ const {
                 <a href={`/brands/${brand.slug}/`} class="btn btn-deep btn-xs">查看报告 &gt;</a>
                 <a
                   href={brand.affiliateUrl}
+                  data-random-urls={brand.affiliateUrls ? JSON.stringify(brand.affiliateUrls) : undefined}
                   target="_blank"
                   rel="noopener noreferrer sponsored nofollow"
                   class="btn btn-soft btn-xs"

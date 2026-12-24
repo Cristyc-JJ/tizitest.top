@@ -11,6 +11,7 @@ export interface BrandRecord {
   englishName: string;
   isFeaturedPromo: boolean;
   affiliateUrl: string;
+  affiliateUrls?: readonly string[];
   logoPath: string;
   logoText: string;
   logoGradient: [string, string];
@@ -37,6 +38,12 @@ export interface BrandRecord {
   sourceUrl: string;
 }
 
+export const EDGENOVA_AFFILIATE_URLS = [
+  'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+  'https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9',
+  'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+] as const;
+
 export const BRANDS: BrandRecord[] = [
   {
     id: 'edgenova',
@@ -47,7 +54,8 @@ export const BRANDS: BrandRecord[] = [
     name: '边缘节点',
     englishName: 'EdgeNova',
     isFeaturedPromo: true,
-    affiliateUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    affiliateUrl: EDGENOVA_AFFILIATE_URLS[0],
+    affiliateUrls: EDGENOVA_AFFILIATE_URLS,
     logoPath: '/logos/brands/bianyuanjiedian.webp',
     logoText: '边',
     logoGradient: ['#315DDC', '#8A72D8'],
@@ -72,7 +80,7 @@ export const BRANDS: BrandRecord[] = [
     status: '已核验完整资料',
     missingFields: ['部分季/半年付档位实时汇率或活动截止时间以官网结算页为准'],
     historicalNotes: '2026-12-19 核验更新：补全真实品牌 Logo、200+ 节点、全线 IPLC 1x 倍率、限时体验月付 ¥15/月、45G 年付用券最低 ¥5.9/月、120GB 标准月付 ¥22（码 xk808）及 ¥168/200GB 不限时档。',
-    sourceUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    sourceUrl: EDGENOVA_AFFILIATE_URLS[0],
   },
   {
     id: 'jilianyun',

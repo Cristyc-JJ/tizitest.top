@@ -50,6 +50,7 @@ import { BRANDS } from '../../data/brands';
             <a href={`/brands/${brand.slug}/`} class="btn btn-deep btn-sm">完整品牌档案 &gt;</a>
             <a
               href={brand.affiliateUrl}
+              data-random-urls={brand.affiliateUrls ? JSON.stringify(brand.affiliateUrls) : undefined}
               target="_blank"
               rel="noopener noreferrer sponsored nofollow"
               class="btn btn-soft btn-sm"

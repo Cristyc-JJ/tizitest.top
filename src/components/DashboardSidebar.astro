@@ -79,6 +79,7 @@ const quickAiTools = AI_TOOLS.slice(0, 6);
         <a href="/brands/edgenova/" class="btn btn-soft btn-xs">品牌报告</a>
         <a
           href={FEATURED_BRAND.affiliateUrl}
+          data-random-urls={FEATURED_BRAND.affiliateUrls ? JSON.stringify(FEATURED_BRAND.affiliateUrls) : undefined}
           target="_blank"
           rel="noopener noreferrer sponsored nofollow"
           class="btn btn-primary btn-xs"

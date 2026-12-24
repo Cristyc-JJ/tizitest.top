@@ -103,5 +103,31 @@ const allSchemas = [orgSchema, websiteSchema, ...(breadcrumbSchema ? [breadcrumb
       <slot />
     </main>
     <Footer />
+    <script>
+      const pickRandom = (urls: string[]) => urls[Math.floor(Math.random() * urls.length)];
+      const parseUrls = (el: HTMLAnchorElement): string[] | null => {
+        const raw = el.dataset.randomUrls;
+        if (!raw) return null;
+        try {
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length > 0 ? parsed : null;
+        } catch {
+          return null;
+        }
+      };
+
+      const links = document.querySelectorAll<HTMLAnchorElement>('a[data-random-urls]');
+      links.forEach((link) => {
+        const urls = parseUrls(link);
+        if (!urls) return;
+        link.href = pickRandom(urls);
+        const rotate = () => {
+          link.href = pickRandom(urls);
+        };
+        link.addEventListener('click', rotate);
+        link.addEventListener('auxclick', rotate);
+        link.addEventListener('contextmenu', rotate);
+      });
+    </script>
   </body>
 </html>
